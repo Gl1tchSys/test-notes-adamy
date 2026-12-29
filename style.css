@@ -1,0 +1,504 @@
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #D9F0FA;
+    color: #333333;
+}
+
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.header {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.logo {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.logo img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin: 0;
+    color: #356A8A;
+}
+
+.header p {
+    font-size: 16px;
+    margin-top: 10px;
+    color: #6498B4;
+}
+
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.main-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.notes-section {
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================
+   ENCABEZADO DE NOTAS
+========================================= */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 23px;
+    color: #D99BB7;
+}
+
+
+/* =========================================
+   BOTÓN NUEVA NOTA
+========================================= */
+
+.new-note-button {
+    background-color: #FADCE8;
+    color: #75445B;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.new-note-button:hover {
+    background-color: #F4C5D8;
+}
+
+
+/* =========================================
+   CONTENEDOR DE NOTAS
+========================================= */
+
+.notes-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+
+/* =========================================
+   TARJETAS DE NOTAS
+========================================= */
+
+.note-card {
+    background-color: #F5FAFD;
+    border: 1px solid #D9EAF2;
+    border-radius: 14px;
+    padding: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.note-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(53, 106, 138, 0.10);
+}
+
+.note-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #356A8A;
+    font-size: 19px;
+}
+
+
+.note-card p {
+    margin: 0;
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.6;
+
+    /* Limitar la vista previa a dos líneas */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+
+    /* Ocultar el texto sobrante */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
+}
+
+
+
+/* =========================================
+   COLORES ALTERNADOS DE LAS NOTAS
+========================================= */
+
+/* Notas azules */
+
+.note-blue {
+    background-color: #EAF5FA;
+    border-color: #C8E3EF;
+}
+
+/* Notas rosas */
+
+.note-pink {
+    background-color: #FCEEF3;
+    border-color: #F2D3E0;
+}
+
+
+/* =========================================
+   EDITOR DE NOTAS
+========================================= */
+
+.note-editor {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: #F5FAFD;
+    border: 1px solid #D9EAF2;
+    border-radius: 16px;
+}
+
+.note-editor h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #356A8A;
+    font-size: 21px;
+}
+
+.note-editor label {
+    display: block;
+    margin-bottom: 8px;
+    color: #6498B4;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.note-editor input,
+.note-editor textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 18px;
+    border: 1px solid #D9EAF2;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: #333333;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.note-editor input:focus,
+.note-editor textarea:focus {
+    border-color: #6498B4;
+}
+
+.note-editor textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.note-editor input::placeholder,
+.note-editor textarea::placeholder {
+    color: #AAAAAA;
+}
+
+.editor-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.editor-buttons button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#cancelNoteButton {
+    background-color: #EEEEEE;
+    color: #666666;
+}
+
+#cancelNoteButton:hover {
+    background-color: #DDDDDD;
+}
+
+#saveNoteButton {
+    background-color: #FADCE8;
+    color: #75445B;
+}
+
+#saveNoteButton:hover {
+    background-color: #F4C5D8;
+}
+
+
+/* =========================================
+   VISTA INDIVIDUAL DE LA NOTA
+========================================= */
+
+.note-detail {
+    width: 100%;
+}
+
+
+/* Encabezado y botón para volver */
+
+.detail-header {
+    margin-bottom: 20px;
+}
+
+#backToNotesButton {
+    background: none;
+    border: none;
+    color: #6498B4;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px 0;
+    transition: color 0.2s ease;
+}
+
+#backToNotesButton:hover {
+    color: #356A8A;
+}
+
+
+/* =========================================
+   DOCUMENTO ABIERTO
+========================================= */
+
+.note-document {
+    background-color: #FFFFFF;
+    border: 1px solid #E1EAF0;
+    border-radius: 16px;
+    padding: 35px;
+    min-height: 350px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+/* Documento azul */
+
+.note-document.note-blue {
+    background-color: #EAF5FA;
+    border-color: #C8E3EF;
+}
+
+/* Documento rosa */
+
+.note-document.note-pink {
+    background-color: #FCEEF3;
+    border-color: #F2D3E0;
+}
+
+
+/* Título del documento */
+
+.note-document h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: #356A8A;
+    font-size: 28px;
+    overflow-wrap: anywhere;
+}
+
+/* Título de los documentos rosas */
+
+.note-document.note-pink h2 {
+    color: #B96D91;
+}
+
+
+/* Contenido del documento */
+
+.opened-note-content {
+    color: #444444;
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   BOTONES DE ACCIONES
+========================================= */
+
+.detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.detail-actions button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+
+/* Botón editar */
+
+#editNoteButton {
+    background-color: #D9F0FA;
+    color: #356A8A;
+}
+
+#editNoteButton:hover {
+    background-color: #C5E5F2;
+}
+
+
+/* Botón eliminar */
+
+#deleteNoteButton {
+    background-color: #FCEEF3;
+    color: #A34F75;
+}
+
+#deleteNoteButton:hover {
+    background-color: #F5D9E5;
+}
+
+
+/* =========================================
+   DISEÑO RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* Encabezado */
+
+    .header {
+        padding: 30px 15px;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+
+
+    /* Contenedor principal */
+
+    .main-container {
+        padding: 12px;
+    }
+
+    .notes-section {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+
+    /* Encabezado de notas */
+
+    .section-header {
+        gap: 10px;
+    }
+
+    .section-header h2 {
+        font-size: 20px;
+    }
+
+    .new-note-button {
+        padding: 11px 13px;
+        font-size: 14px;
+    }
+
+
+    /* Editor */
+
+    .note-editor {
+        padding: 18px;
+    }
+
+    .editor-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .editor-buttons button {
+        width: 100%;
+        padding: 14px;
+    }
+
+
+    /* Documento abierto */
+
+    .note-document {
+        padding: 22px;
+        min-height: 300px;
+    }
+
+    .note-document h2 {
+        font-size: 23px;
+        margin-bottom: 20px;
+    }
+
+    .opened-note-content {
+        font-size: 15px;
+    }
+
+
+    /* Acciones */
+
+    .detail-actions {
+        flex-direction: column;
+    }
+
+    .detail-actions button {
+        width: 100%;
+        padding: 14px;
+    }
+
+}

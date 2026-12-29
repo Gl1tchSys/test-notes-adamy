@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>El Rincón del Hámster</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+
+        <div class="logo">
+            <img src="assets/logo.png" alt="Logo de El Rincón del Hámster">
+        </div>
+
+        <h1>El Rincón del Hámster</h1>
+
+        <p>Un rincón creado con amor ♡</p>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-container">
+
+
+        <!-- =====================================
+             PANTALLA: INICIO DE SESIÓN
+        ====================================== -->
+
+        <section id="loginView" class="login-view">
+
+            <h2>¡Hola! ♡</h2>
+
+            <p>Bienvenida a tu rincón de ideas.</p>
+
+            <form id="loginForm">
+
+                <label for="loginEmail">Correo electrónico</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Tu correo electrónico"
+                    required
+                >
+
+                <label for="loginPassword">Contraseña</label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Tu contraseña"
+                    required
+                >
+
+                <button type="submit" id="loginButton">
+                    Iniciar sesión
+                </button>
+
+                <p id="loginMessage" role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- =====================================
+             PANTALLA PRINCIPAL: LISTA DE NOTAS
+        ====================================== -->
+
+        <section class="notes-section" id="notesView" hidden>
+
+            <div class="section-header">
+
+                <h2>Mis notas</h2>
+
+                <button
+                    type="button"
+                    id="newNoteButton"
+                    class="new-note-button">
+                    + Nueva nota
+                </button>
+
+            </div>
+
+            <!-- Aquí aparecerán las notas -->
+            <div id="notesContainer" class="notes-container">
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PANTALLA: EDITOR DE NOTAS
+        ====================================== -->
+
+        <section id="noteEditor" class="note-editor" hidden>
+
+            <h3>Nueva nota</h3>
+
+            <label for="noteTitle">Título</label>
+
+            <input
+                type="text"
+                id="noteTitle"
+                placeholder=""
+            >
+
+            <label for="noteContent">Contenido</label>
+
+            <textarea
+                id="noteContent"
+                placeholder=""
+                rows="6"
+            ></textarea>
+
+            <div class="editor-buttons">
+
+                <button
+                    type="button"
+                    id="cancelNoteButton">
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    id="saveNoteButton">
+                    Guardar nota
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PANTALLA: VISUALIZAR UNA NOTA
+        ====================================== -->
+
+        <section id="noteDetail" class="note-detail" hidden>
+
+            <!-- Botón para volver -->
+            <div class="detail-header">
+
+                <button
+                    type="button"
+                    id="backToNotesButton">
+                    ← Volver a mis notas
+                </button>
+
+            </div>
+
+
+            <!-- Documento -->
+            <article class="note-document">
+
+                <h2 id="openedNoteTitle">
+                    Título de la nota
+                </h2>
+
+                <div
+                    id="openedNoteContent"
+                    class="opened-note-content">
+                </div>
+
+            </article>
+
+
+            <!-- Acciones del documento -->
+            <div class="detail-actions">
+
+                <button
+                    type="button"
+                    id="editNoteButton">
+                    ✎ Editar
+                </button>
+
+                <button
+                    type="button"
+                    id="deleteNoteButton">
+                    Eliminar
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
